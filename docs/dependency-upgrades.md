@@ -231,9 +231,9 @@ do not execute provisioning or store-release lanes as migration tests.
   CocoaPods load the 5.1.2 built into Ruby 3.3, which has
   [three](https://github.com/ruby/psych/security/advisories/GHSA-cc8r-2g8f-7gh9)
   [open](https://github.com/ruby/psych/security/advisories/GHSA-g66p-mmhj-j648)
-  [advisories](https://github.com/ruby/psych/security/advisories/GHSA-jq8v-72r3-49jr). The range
-  states the first fixed version, 5.5.4, and the lock fixes the exact one.
-  Remove it when the pinned Ruby builds in 5.5.4 or newer.
+  [advisories](https://github.com/ruby/psych/security/advisories/GHSA-jq8v-72r3-49jr).
+  The range states the first fixed version, 5.5.4, and the lock fixes the exact
+  one. Remove it when the pinned Ruby builds in 5.5.4 or newer.
 - The `Gemfile` pins `rexml` to 3.4.4, which no advisory affects. From 3.4.5,
   CFPropertyList 3.0.8 crashes when it writes a plist. Remove the pin when a
   newer CFPropertyList fixes that. Update gems by name with
