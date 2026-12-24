@@ -223,11 +223,14 @@ do not execute provisioning or store-release lanes as migration tests.
   - Load every lane without running it, and check the options the lanes pass.
   - Test the fix with fake credentials in a temporary home folder.
 - Keep fastlane below 2.242.0. From there `create_keychain` and
-  `delete_keychain` call the `security` gem directly, so a test that stubs only
-  the shell changes this Mac's real default keychain.
-- Keep `rexml` at 3.4.4, which no advisory affects. From 3.4.5, CFPropertyList
-  3.0.8 crashes when it writes a plist. Update gems by name; an unscoped
-  `bundle update` moves it.
+  `delete_keychain` call the `security` gem instead of the shell. The tests here
+  replace both actions, but a check that runs the real ones must also stub
+  `Security::Command.run`, or it changes the machine's default keychain. Lift
+  the cap once the checks above do that.
+- The `Gemfile` pins `rexml` to 3.4.4, which no advisory affects. From 3.4.5,
+  CFPropertyList 3.0.8 crashes when it writes a plist. Remove the pin when a
+  newer CFPropertyList fixes that. Update gems by name with
+  `bundle update --conservative <gem>`, which leaves shared dependencies alone.
 
 ## Outstanding upstream advisories
 

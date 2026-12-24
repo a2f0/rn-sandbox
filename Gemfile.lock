@@ -366,6 +366,7 @@ DEPENDENCIES
   logger (= 1.7.0)
   mutex_m (= 0.3.0)
   nkf (= 0.3.0)
+  rexml (= 3.4.4)
   rubocop (= 1.93.0)
 
 RUBY VERSION
