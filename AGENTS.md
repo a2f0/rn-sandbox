@@ -151,9 +151,9 @@ Describe pull requests under `## Summary`, `## Testing`, and `## Related`. List
 each validation command under Testing, or say why Detox was not run. For React
 Native upgrades, give exact from/to versions, call out edits copied from the
 Upgrade Helper, and name risky native files such as `ios/Podfile`,
-`android/gradle.properties`, `MainApplication`, and `AppDelegate`. Note any
-change to `.nvmrc`, `.ruby-version`, `.java-version`, or the toolchain setup in
-`.github/workflows/main.yml`.
+`android/gradle.properties`, `MainApplication`, `AppDelegate`, and
+`SceneDelegate`. Note any change to `.nvmrc`, `.ruby-version`, `.java-version`,
+or the toolchain setup in `.github/workflows/main.yml`.
 
 ## Review feedback
 
