@@ -102,14 +102,10 @@ the installed versions to the reviewed lockfile. See
 [Bun's lifecycle-script policy](https://bun.com/docs/pm/lifecycle).
 
 Validate the installed Markdown CLI when refreshing the lock. Its own supported
-YAML and TOML ranges now include the fixes formerly supplied by version-scoped
-overrides. Keep Jest's separate YAML dependency on its supported major.
-The temporary `markdownlint@0.42.0` override selects `re2js@2.8.7` for
-[GHSA-gg6h-894w-4m9c](https://github.com/advisories/GHSA-gg6h-894w-4m9c).
-Upstream pins the affected patch exactly. Keep the override scoped to that owner
-and run `bun run test:markdownlint`, which checks its actual resolved dependency
-and CLI parsing behavior. Remove the override when an upstream release selects
-a fixed version, then rerun the regression tests and audit.
+YAML and TOML ranges, and the `re2js` version `markdownlint` pins, include the
+fixes formerly supplied by overrides. `bun run test:markdownlint` checks the
+resolved TOML parser and `re2js`. Keep Jest's separate YAML dependency on its
+supported major.
 
 Run Ruby gates in a subshell with checkout-specific `GEM_HOME`, `GEM_PATH`,
 `BUNDLE_PATH`, `BUNDLE_GEMFILE`, `BUNDLE_APP_CONFIG`, and `BUNDLE_USER_HOME`;
@@ -216,8 +212,8 @@ Re-audit them on every refresh; advisory counts belong in the PR.
   inserted into a page; this dependency is used by the Markdown linter. Remove
   the constraint when the owning extension accepts a fixed release and Markdown
   regression checks pass.
-- Jest and its coverage plugin select glob 13 and 10, and with the Markdown
-  linter they select minimatch 10 and 9. Fixes start at
+- Jest and its coverage plugin select glob 13 and 10, and through them minimatch
+  10 and 9. Fixes start at
   [glob 14.0.6](https://github.com/advisories/GHSA-qxr8-q827-836c) and
   [minimatch 11.0.8](https://github.com/advisories/GHSA-c859-jr93-m5j4), outside
   their ranges. The older copies under Detox and `test-exclude` 6 predate the
