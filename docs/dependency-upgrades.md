@@ -93,6 +93,11 @@ mode, so the `version` of every workflow's mise-action must read its lockfile
 format (format 4 needs mise 2026.11.1 or later). Raise those pins before the
 lock's format changes.
 
+`mise lock` also adds `[tools.emsdk."platforms.*"]` entries with a checksum of
+the emsdk repository's `main` branch archive. That archive changes with every
+commit there and breaks later installs, so delete those entries. The `emsdk`
+version alone selects the compiler.
+
 The explicit `trustedDependencies` list permits dependency lifecycle scripts for
 `@parcel/watcher`, `detox`, `fsevents`, and `unrs-resolver`. It replaces Bun's
 default trust list; `dtrace-provider`, `esbuild`, `workerd`, and `@firebase/util`
