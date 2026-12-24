@@ -152,7 +152,8 @@ do not execute provisioning or store-release lanes as migration tests.
   with the `macos-latest` image's Xcode, which can be older than a local one, so
   run the iOS release build and Detox suite locally after an Xcode update.
   Detox's URL helpers do not reach a scene delegate: test URL launches with
-  `simctl openurl`.
+  `simctl openurl`, on a build whose `Info.plist` has a URL scheme. Only
+  `bun run auth:provision` adds one.
 - The Android target SDK deliberately diverges from the template: React Native
   0.88's targets 36, and this app targets 37 (Android 17) to adopt its
   [target-SDK behavior changes](https://developer.android.com/about/versions/17/behavior-changes-17).
