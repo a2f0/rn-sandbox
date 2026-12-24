@@ -96,6 +96,8 @@ Tests and builds run in CI, never in the gate. `lint:shell` needs ShellCheck;
 - `bun run agent:run --label markdown -- bun run lint:md`
 - `bun run agent:run --label shell -- bun run lint:shell`
 - `bun run agent:run --label ruby -- bun run lint:ruby`
+- `bun run agent:run --label types -- bun run typecheck` (builds WebAssembly,
+  whose generated types `web/cxx.ts` imports; needs Emscripten)
 - `bun run agent:run --label tests -- bun run test` (builds WebAssembly and runs
   the fastlane tests; needs Emscripten and Ruby)
 - `bun run agent:run --label web -- bun run test:web` (Playwright; needs Chromium)
