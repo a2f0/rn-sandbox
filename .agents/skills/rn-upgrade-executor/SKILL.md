@@ -80,8 +80,8 @@ interactive tools directly, and keep review verdicts and decision output visible
    - Open that URL and review all changed files.
    - For every file that overlaps this repo (especially
      `android/*.gradle`, `android/settings.gradle`, `ios/Podfile`,
-     AppDelegate/SceneDelegate/MainApplication/MainActivity), apply the semantic changes
-     here.
+     AppDelegate/SceneDelegate/MainApplication/MainActivity), apply the
+     semantic changes here.
    - Do not blindly copy; preserve repo-specific customizations
      (Detox hooks, CI assumptions, shell scripts, etc.).
 
