@@ -110,6 +110,8 @@ bun run test:web
 The suite builds the production web app and serves it twice: with Vite's
 preview, and with `wrangler dev` on port 8788, which runs the Worker's asset
 handling from `wrangler.jsonc` locally, including its 404 page.
+`e2e/web/devServer.spec.ts` also runs the app on Vite's development server, with
+an empty dependency cache.
 
 ### Detox
 

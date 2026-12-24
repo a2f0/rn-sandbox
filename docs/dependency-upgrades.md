@@ -216,6 +216,13 @@ Re-audit them on every refresh; advisory counts belong in the PR.
   inserted into a page; this dependency is used by the Markdown linter. Remove
   the constraint when the owning extension accepts a fixed release and Markdown
   regression checks pass.
+- Jest and its coverage plugin select glob 13 and 10, and with the Markdown
+  linter they select minimatch 10 and 9. Fixes start at
+  [glob 14.0.6](https://github.com/advisories/GHSA-qxr8-q827-836c) and
+  [minimatch 11.0.8](https://github.com/advisories/GHSA-c859-jr93-m5j4), outside
+  their ranges. The older copies under Detox and `test-exclude` 6 predate the
+  affected releases. These tools read only this repository's own patterns, so do
+  not force a major; revisit their owner releases.
 - Detox and its logger use stream-json 1, while fixes for
   [nested filtering](https://github.com/advisories/GHSA-528h-pc64-c93x),
   [JSONC parsing](https://github.com/advisories/GHSA-hqr4-qq8f-hg3x), and
