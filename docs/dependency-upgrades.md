@@ -41,7 +41,7 @@ to verify the committed lock agrees with the installed framework. CI uses this
 frozen install too; an ordinary install can retain a stale prebuilt core or
 silently rewrite an inconsistent lock.
 
-For the RN 0.88.1 status-bar migration, keep
+For the RN 0.88 status-bar migration, keep
 `UIViewControllerBasedStatusBarAppearance` enabled. The published framework's
 `React/CoreModules/RCTStatusBarManager.mm` routes `setStyle` through
 `RCTStatusBarAppearance`; its default factory creates `RCTRootViewController`,
@@ -127,6 +127,17 @@ do not execute provisioning or store-release lanes as migration tests.
 - Keep the web-only `@a2f0/ct-client` dependency pinned exactly. After an update,
   rerun `e2e/web/clickTracking.spec.ts` to verify opt-outs, the requested GPC
   override, safe metadata and refusal to collect outside the production origin.
+- Hold React Native on 0.88 until Detox supports 0.89. Detox 20.51.4 calls APIs
+  that 0.89 removed, so the app crashes when a test launches or reloads it, on
+  [Android](https://github.com/wix/Detox/issues/4999) and
+  [iOS](https://github.com/wix/Detox/issues/5004), and its Android
+  [text matchers](https://github.com/wix/Detox/issues/5000) no longer see
+  `<Text>`. Both Detox jobs gate merges. Check those issues and Detox's releases
+  on each refresh. The upgrade also needs React Native CLI 21 and a direct
+  `@react-native/community-cli-plugin` dev dependency.
+- `@react-native/babel-preset` depends on Babel 7, so keep `@babel/*` on 7.x.
+  Update its transitive packages with the direct ones, or the lock keeps two
+  copies.
 - React Native owns the React renderer, Babel 7 preset, Metro, Hermes, native
   pods, and Android toolchain. Keep Gradle, AGP, Kotlin, build tools, compile
   SDK, and NDK on the selected release's [template](https://github.com/react-native-community/rn-diff-purge)
@@ -141,11 +152,12 @@ do not execute provisioning or store-release lanes as migration tests.
   with the `macos-latest` image's Xcode, which can be older than a local one, so
   run the iOS release build and Detox suite locally after an Xcode update.
   Detox's URL helpers do not reach a scene delegate: test URL launches with
-  `simctl openurl`.
+  `simctl openurl`, on a build whose `Info.plist` has a URL scheme. Only
+  `bun run auth:provision` adds one.
 - The Android target SDK deliberately diverges from the template: React Native
   0.88's targets 36, and this app targets 37 (Android 17) to adopt its
   [target-SDK behavior changes](https://developer.android.com/about/versions/17/behavior-changes-17).
-  React Native 0.88.1 supports it: its debug manifests declare
+  React Native 0.88 supports it: its debug manifests declare
   `ACCESS_LOCAL_NETWORK` and request it before reaching Metro at the emulator's
   `10.0.2.2`, and release builds load their libraries read-only from the APK.
   Detox grants declared permissions on install and reaches its server over
@@ -211,8 +223,9 @@ Re-audit them on every refresh; advisory counts belong in the PR.
   cannot compile against Gradle 9.8.1's Kotlin 2.4 metadata. The public 8.14.6
   fix is below the Android Gradle plugin's minimum Gradle version. Revisit when
   React Native ships a compatible plugin or a supported public fix becomes
-  available; require wrapper generation, Android release build, and headless
-  Detox checks. Do not bypass Kotlin metadata compatibility checks.
+  available: 0.89's plugin moves to Kotlin 2.3.21. Require wrapper generation,
+  Android release build, and headless Detox checks. Do not bypass Kotlin metadata
+  compatibility checks.
 - Markdownlint's math extension restricts KaTeX to its 0.16 line, below the
   [prototype-pollution gadget fix](https://github.com/advisories/GHSA-238p-pmpm-9mq7)
   in 0.18.2. The advisory requires prior prototype pollution and rendered output
