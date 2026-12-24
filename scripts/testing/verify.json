@@ -8,6 +8,7 @@
     {"label": "markdown", "command": ["bun", "run", "lint:md"]},
     {"label": "shell", "command": ["bun", "run", "lint:shell"]},
     {"label": "ruby", "command": ["bun", "run", "lint:ruby"]},
+    {"label": "types", "command": ["bun", "run", "typecheck"]},
     {"label": "tests", "command": ["bun", "run", "test"]},
     {"label": "web", "command": ["bun", "run", "test:web"]},
     {"label": "agents", "command": ["bun", "run", "agents:check"]}

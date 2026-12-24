@@ -52,6 +52,7 @@ jobs:
       - run: bun run lint:md
       - run: bun run lint:shell
       - run: bun run lint:ruby
+      - run: bun run typecheck
       - run: bun run test
   web:
     name: web
