@@ -5,7 +5,7 @@ const port = 4173;
 const workerPort = 8788;
 
 // Web counterpart of the Detox tests: runs the production build with
-// react-native-web in Chromium.
+// react-native-web in Chromium. e2e/web/devServer.spec.ts starts its own server.
 export default defineConfig({
   testDir: 'e2e/web',
   forbidOnly: !!process.env.CI,
