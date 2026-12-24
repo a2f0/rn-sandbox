@@ -216,6 +216,18 @@ do not execute provisioning or store-release lanes as migration tests.
   signing keychains, and publish builds; do not execute them as an upgrade test.
   Hold store-tool upgrades without an equivalent non-destructive preview of the
   affected operations.
+- A security fix with real call sites here may still move the fastlane pin,
+  after these checks. Record them in the PR, and say that no store action ran:
+  - Read the release's changes to every action and library the lanes use.
+  - Run the fastlane tests, whose fakes never reach `security` or Apple.
+  - Load every lane without running it, and check the options the lanes pass.
+  - Test the fix with fake credentials in a temporary home folder.
+- Keep fastlane below 2.242.0. From there `create_keychain` and
+  `delete_keychain` call the `security` gem directly, so a test that stubs only
+  the shell changes this Mac's real default keychain.
+- Keep `rexml` at 3.4.4, which no advisory affects. From 3.4.5, CFPropertyList
+  3.0.8 crashes when it writes a plist. Update gems by name; an unscoped
+  `bundle update` moves it.
 
 ## Outstanding upstream advisories
 
