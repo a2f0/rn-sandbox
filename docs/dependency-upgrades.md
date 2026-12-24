@@ -127,6 +127,17 @@ do not execute provisioning or store-release lanes as migration tests.
 - Keep the web-only `@a2f0/ct-client` dependency pinned exactly. After an update,
   rerun `e2e/web/clickTracking.spec.ts` to verify opt-outs, the requested GPC
   override, safe metadata and refusal to collect outside the production origin.
+- Hold React Native on 0.88 until Detox supports 0.89. Detox 20.51.4 calls APIs
+  that 0.89 removed, so the app crashes when a test launches or reloads it, on
+  [Android](https://github.com/wix/Detox/issues/4999) and
+  [iOS](https://github.com/wix/Detox/issues/5004), and its Android
+  [text matchers](https://github.com/wix/Detox/issues/5000) no longer see
+  `<Text>`. Both Detox jobs gate merges. Check those issues and Detox's releases
+  on each refresh. The upgrade also needs React Native CLI 21 and a direct
+  `@react-native/community-cli-plugin` dev dependency.
+- `@react-native/babel-preset` depends on Babel 7, so keep `@babel/*` on 7.x.
+  Update its transitive packages with the direct ones, or the lock keeps two
+  copies.
 - React Native owns the React renderer, Babel 7 preset, Metro, Hermes, native
   pods, and Android toolchain. Keep Gradle, AGP, Kotlin, build tools, compile
   SDK, and NDK on the selected release's [template](https://github.com/react-native-community/rn-diff-purge)
@@ -211,8 +222,9 @@ Re-audit them on every refresh; advisory counts belong in the PR.
   cannot compile against Gradle 9.8.1's Kotlin 2.4 metadata. The public 8.14.6
   fix is below the Android Gradle plugin's minimum Gradle version. Revisit when
   React Native ships a compatible plugin or a supported public fix becomes
-  available; require wrapper generation, Android release build, and headless
-  Detox checks. Do not bypass Kotlin metadata compatibility checks.
+  available: 0.89's plugin moves to Kotlin 2.3.21. Require wrapper generation,
+  Android release build, and headless Detox checks. Do not bypass Kotlin metadata
+  compatibility checks.
 - Markdownlint's math extension restricts KaTeX to its 0.16 line, below the
   [prototype-pollution gadget fix](https://github.com/advisories/GHSA-238p-pmpm-9mq7)
   in 0.18.2. The advisory requires prior prototype pollution and rendered output
