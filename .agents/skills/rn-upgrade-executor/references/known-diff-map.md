@@ -25,7 +25,7 @@ clean:
 - `android/app/src/main/java/.../MainActivity.*`
 - `ios/Podfile`
 - `ios/Podfile.lock`
-- `ios/sandbox/AppDelegate.*`
+- `ios/sandbox/AppDelegate.*` and `ios/sandbox/SceneDelegate.*`
 - `metro.config.js`
 - `babel.config.js`
 - `jest.config.ts`
