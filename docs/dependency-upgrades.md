@@ -41,7 +41,7 @@ to verify the committed lock agrees with the installed framework. CI uses this
 frozen install too; an ordinary install can retain a stale prebuilt core or
 silently rewrite an inconsistent lock.
 
-For the RN 0.88.1 status-bar migration, keep
+For the RN 0.88 status-bar migration, keep
 `UIViewControllerBasedStatusBarAppearance` enabled. The published framework's
 `React/CoreModules/RCTStatusBarManager.mm` routes `setStyle` through
 `RCTStatusBarAppearance`; its default factory creates `RCTRootViewController`,
