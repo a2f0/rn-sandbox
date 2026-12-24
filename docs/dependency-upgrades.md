@@ -157,7 +157,7 @@ do not execute provisioning or store-release lanes as migration tests.
 - The Android target SDK deliberately diverges from the template: React Native
   0.88's targets 36, and this app targets 37 (Android 17) to adopt its
   [target-SDK behavior changes](https://developer.android.com/about/versions/17/behavior-changes-17).
-  React Native 0.88.1 supports it: its debug manifests declare
+  React Native 0.88 supports it: its debug manifests declare
   `ACCESS_LOCAL_NETWORK` and request it before reaching Metro at the emulator's
   `10.0.2.2`, and release builds load their libraries read-only from the APK.
   Detox grants declared permissions on install and reaches its server over
