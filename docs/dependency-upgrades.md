@@ -271,6 +271,9 @@ Re-audit them on every refresh; advisory counts belong in the PR.
   fixed release when CocoaPods accepts Active Support 8. `bun audit` does not
   read `Gemfile.lock`, so check its gems against the
   [Ruby advisory database](https://github.com/rubysec/ruby-advisory-db).
+  Check the gems built into Ruby too (`gem list --exact <gem>` marks them
+  `default`): those missing from the lock load the built-in copy. That is why
+  the `Gemfile` names `psych`, whose fixes start at 5.5.4.
 
 ## Security integration checks
 
