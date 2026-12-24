@@ -227,6 +227,13 @@ do not execute provisioning or store-release lanes as migration tests.
   replace both actions, but a check that runs the real ones must also stub
   `Security::Command.run`, or it changes the machine's default keychain. Lift
   the cap once the checks above do that.
+- The `Gemfile` names `psych` only for security. Without it, fastlane and
+  CocoaPods load the 5.1.2 built into Ruby 3.3, which has
+  [three](https://github.com/ruby/psych/security/advisories/GHSA-cc8r-2g8f-7gh9)
+  [open](https://github.com/ruby/psych/security/advisories/GHSA-g66p-mmhj-j648)
+  [advisories](https://github.com/ruby/psych/security/advisories/GHSA-jq8v-72r3-49jr).
+  The range states the first fixed version, 5.5.4, and the lock fixes the exact
+  one. Remove it when the pinned Ruby builds in 5.5.4 or newer.
 - The `Gemfile` pins `rexml` to 3.4.4, which no advisory affects. From 3.4.5,
   CFPropertyList 3.0.8 crashes when it writes a plist. Remove the pin when a
   newer CFPropertyList fixes that. Update gems by name with
@@ -271,6 +278,8 @@ Re-audit them on every refresh; advisory counts belong in the PR.
   fixed release when CocoaPods accepts Active Support 8. `bun audit` does not
   read `Gemfile.lock`, so check its gems against the
   [Ruby advisory database](https://github.com/rubysec/ruby-advisory-db).
+  Check the gems built into Ruby too (`gem list --exact <gem>` marks them
+  `default`): those missing from the lock load the built-in copy.
 
 ## Security integration checks
 
