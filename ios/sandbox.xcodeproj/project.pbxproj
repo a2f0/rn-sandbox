@@ -12,6 +12,7 @@
 		13B07FBC1A68108700A75B9A /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB01A68108700A75B9A /* AppDelegate.swift */; };
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		67DB8837D74D530B6875D98E /* NativeRoundTripCxx.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 1FDB7C2CF19BBAB9A5190943 /* NativeRoundTripCxx.cpp */; };
+		7C5D1E0A2F4B4C6E9A3B8D02 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C5D1E0A2F4B4C6E9A3B8D01 /* SceneDelegate.swift */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
 		A456786F9F36BA7D4FFAD406 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = E4EAA075B7B57E0665D4D1C0 /* PrivacyInfo.xcprivacy */; };
 		DB92E0FB72AF34ED1788E2E7 /* NativeRoundTripCxxProvider.mm in Sources */ = {isa = PBXBuildFile; fileRef = 84100E7CDEB80E79AA74789D /* NativeRoundTripCxxProvider.mm */; };
@@ -43,6 +44,7 @@
 		42C630F44D85E67D0D325C80 /* RCTNativeRoundTrip.mm */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.cpp.objcpp; name = RCTNativeRoundTrip.mm; path = sandbox/RCTNativeRoundTrip.mm; sourceTree = "<group>"; };
 		5709B34CF0A7D63546082F79 /* Pods-sandbox.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-sandbox.release.xcconfig"; path = "Target Support Files/Pods-sandbox/Pods-sandbox.release.xcconfig"; sourceTree = "<group>"; };
 		5DCACB8F33CDC322A6C60F78 /* libPods-sandbox.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-sandbox.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		7C5D1E0A2F4B4C6E9A3B8D01 /* SceneDelegate.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = SceneDelegate.swift; path = sandbox/SceneDelegate.swift; sourceTree = "<group>"; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = sandbox/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		84100E7CDEB80E79AA74789D /* NativeRoundTripCxxProvider.mm */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.cpp.objcpp; name = NativeRoundTripCxxProvider.mm; path = sandbox/NativeRoundTripCxxProvider.mm; sourceTree = "<group>"; };
 		8EA6005DC968F6749BBBFEEA /* NativeRoundTripCxx.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = NativeRoundTripCxx.h; sourceTree = "<group>"; };
@@ -91,6 +93,7 @@
 			isa = PBXGroup;
 			children = (
 				13B07FB01A68108700A75B9A /* AppDelegate.swift */,
+				7C5D1E0A2F4B4C6E9A3B8D01 /* SceneDelegate.swift */,
 				13B07FB51A68108700A75B9A /* Images.xcassets */,
 				13B07FB61A68108700A75B9A /* Info.plist */,
 				81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */,
@@ -396,6 +399,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				13B07FBC1A68108700A75B9A /* AppDelegate.swift in Sources */,
+				7C5D1E0A2F4B4C6E9A3B8D02 /* SceneDelegate.swift in Sources */,
 				F374F77308B14101A7C3CD6D /* RCTNativeRoundTrip.mm in Sources */,
 				DB92E0FB72AF34ED1788E2E7 /* NativeRoundTripCxxProvider.mm in Sources */,
 				67DB8837D74D530B6875D98E /* NativeRoundTripCxx.cpp in Sources */,

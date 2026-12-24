@@ -35,5 +35,17 @@ target 'sandbox' do
       :mac_catalyst_enabled => false,
       :ccache_enabled => true
     )
+
+    # Xcode 27 rejects deployment targets below iOS 15. React Native 0.88 raises
+    # them on pods but not on the pods' resource bundles. Remove this with the
+    # React Native 0.89 upgrade, which raises both.
+    installer.target_installation_results.pod_target_installation_results.each_value do |result|
+      result.resource_bundle_targets.flat_map(&:build_configurations).each do |config|
+        target = config.build_settings['IPHONEOS_DEPLOYMENT_TARGET']
+        next if target.nil? || target.to_f >= 15
+
+        config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = min_ios_version_supported
+      end
+    end
   end
 end

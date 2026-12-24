@@ -131,10 +131,17 @@ do not execute provisioning or store-release lanes as migration tests.
   pods, and Android toolchain. Keep Gradle, AGP, Kotlin, build tools, compile
   SDK, and NDK on the selected release's [template](https://github.com/react-native-community/rn-diff-purge)
   and Gradle plugin versions until both release builds and headless Detox suites
-  validate a newer supported combination. React Native 0.88 still supports this
-  app's existing AppDelegate lifecycle; its new SceneDelegate template is an
-  optional lifecycle migration, which needs launch and URL callback tests before
-  adoption.
+  validate a newer supported combination.
+- Xcode 27 needs two things from the iOS app. Apps built with its SDK must adopt
+  the [scene lifecycle](https://developer.apple.com/documentation/uikit/transitioning-to-the-uikit-scene-based-life-cycle)
+  or UIKit stops them at launch, so `SceneDelegate.swift` and the scene manifest
+  in `Info.plist` follow React Native's template. It also rejects deployment
+  targets below iOS 15, which `ios/Podfile` raises for the pods' resource
+  bundles; remove that loop when React Native 0.89 raises them itself. CI builds
+  with the `macos-latest` image's Xcode, which can be older than a local one, so
+  run the iOS release build and Detox suite locally after an Xcode update.
+  Detox's URL helpers do not reach a scene delegate: test URL launches with
+  `simctl openurl`.
 - The Android target SDK deliberately diverges from the template: React Native
   0.88's targets 36, and this app targets 37 (Android 17) to adopt its
   [target-SDK behavior changes](https://developer.android.com/about/versions/17/behavior-changes-17).
