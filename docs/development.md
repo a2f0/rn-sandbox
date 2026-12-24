@@ -68,8 +68,9 @@ WebAssembly.
 
 `bun run build:wasm` (`scripts/build/buildWasm.sh`) compiles that module with
 Emscripten into `web/wasm/build/`, a single ES module with the WebAssembly
-inlined, so Vite and Jest load it alike. Web builds and Jest run it first; it
-reuses the build when its sources and active compiler version are unchanged.
+inlined, so Vite and Jest load it alike. Web builds, Jest, and
+`bun run typecheck` run it first; it reuses the build when its sources and active
+compiler version are unchanged.
 Emscripten must be on `PATH` even for cached output, so the script can verify
 which compiler is active. Both web modules keep their files
 in the module's Emscripten file system, saved to IndexedDB, as the native
