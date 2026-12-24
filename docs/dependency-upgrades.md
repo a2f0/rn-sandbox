@@ -262,6 +262,12 @@ Re-audit them on every refresh; advisory counts belong in the PR.
   [prototype injection](https://github.com/advisories/GHSA-mjw6-4jj6-33hc)
   require the 3.6 line or newer. Do not force the incompatible major into Detox;
   revisit its owner releases and run both native suites.
+- CocoaPods keeps Active Support on 7.2, while the
+  [`safe_constantize` denial-of-service fix](https://github.com/advisories/GHSA-8474-xrp6-wh69)
+  starts at 8.0.5.2. Neither CocoaPods nor fastlane calls that method. Take a
+  fixed release when CocoaPods accepts Active Support 8. `bun audit` does not
+  read `Gemfile.lock`, so check its gems against the
+  [Ruby advisory database](https://github.com/rubysec/ruby-advisory-db).
 
 ## Security integration checks
 
