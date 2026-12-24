@@ -121,6 +121,7 @@ Run in this order and stop on first failure:
 ```bash
 bun run agent:run --label lint -- bun run lint
 bun run agent:run --label shell -- bun run lint:shell
+bun run agent:run --label types -- bun run typecheck
 bun run agent:run --label tests -- bun run test
 bun run agent:run --label ios-build -- bunx detox build --configuration ios.release
 bun run agent:run --label android-build -- bunx detox build --configuration android.release

@@ -38,11 +38,13 @@ bun run build:web           # production web assets in web/build
 ```
 
 The web app uses React Native Web and Vite. Its C++ TurboModule is compiled
-with Emscripten by `bun run build:wasm`; web builds and Jest run it first.
+with Emscripten by `bun run build:wasm`; web builds, Jest, and the type check run
+it first.
 The [development guide](docs/development.md) describes the native/web bridges,
 WebAssembly caching, and Jest, Playwright, and Detox setup.
 
 ```bash
+bun run typecheck           # WebAssembly types, then tsc
 bun run test                # WebAssembly, Jest, auth helpers, and fastlane tests
 bun run test:web            # Playwright (install Chromium first)
 bun run check               # all required non-native checks
