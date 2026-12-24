@@ -93,6 +93,11 @@ mode, so the `version` of every workflow's mise-action must read its lockfile
 format (format 4 needs mise 2026.11.1 or later). Raise those pins before the
 lock's format changes.
 
+`mise lock` also adds `[tools.emsdk."platforms.*"]` entries with a checksum of
+the emsdk repository's `main` branch archive. That archive changes with every
+commit there and breaks later installs, so delete those entries. The `emsdk`
+version alone selects the compiler.
+
 The explicit `trustedDependencies` list permits dependency lifecycle scripts for
 `@parcel/watcher`, `detox`, `fsevents`, and `unrs-resolver`. It replaces Bun's
 default trust list; `dtrace-provider`, `esbuild`, `workerd`, and `@firebase/util`
@@ -211,6 +216,21 @@ do not execute provisioning or store-release lanes as migration tests.
   signing keychains, and publish builds; do not execute them as an upgrade test.
   Hold store-tool upgrades without an equivalent non-destructive preview of the
   affected operations.
+- A security fix with real call sites here may still move the fastlane pin,
+  after these checks. Record them in the PR, and say that no store action ran:
+  - Read the release's changes to every action and library the lanes use.
+  - Run the fastlane tests, whose fakes never reach `security` or Apple.
+  - Load every lane without running it, and check the options the lanes pass.
+  - Test the fix with fake credentials in a temporary home folder.
+- Keep fastlane below 2.242.0. From there `create_keychain` and
+  `delete_keychain` call the `security` gem instead of the shell. The tests here
+  replace both actions, but a check that runs the real ones must also stub
+  `Security::Command.run`, or it changes the machine's default keychain. Lift
+  the cap once the checks above do that.
+- The `Gemfile` pins `rexml` to 3.4.4, which no advisory affects. From 3.4.5,
+  CFPropertyList 3.0.8 crashes when it writes a plist. Remove the pin when a
+  newer CFPropertyList fixes that. Update gems by name with
+  `bundle update --conservative <gem>`, which leaves shared dependencies alone.
 
 ## Outstanding upstream advisories
 
@@ -245,6 +265,12 @@ Re-audit them on every refresh; advisory counts belong in the PR.
   [prototype injection](https://github.com/advisories/GHSA-mjw6-4jj6-33hc)
   require the 3.6 line or newer. Do not force the incompatible major into Detox;
   revisit its owner releases and run both native suites.
+- CocoaPods keeps Active Support on 7.2, while the
+  [`safe_constantize` denial-of-service fix](https://github.com/advisories/GHSA-8474-xrp6-wh69)
+  starts at 8.0.5.2. Neither CocoaPods nor fastlane calls that method. Take a
+  fixed release when CocoaPods accepts Active Support 8. `bun audit` does not
+  read `Gemfile.lock`, so check its gems against the
+  [Ruby advisory database](https://github.com/rubysec/ruby-advisory-db).
 
 ## Security integration checks
 

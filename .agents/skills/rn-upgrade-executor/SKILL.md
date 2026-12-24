@@ -105,8 +105,9 @@ interactive tools directly, and keep review verdicts and decision output visible
      independently. Follow `../update-dependencies/SKILL.md` for the full group.
    - Example check command: `gem list -r '^cocoapods$'`
    - Update `Gemfile` `gem 'cocoapods', '<version>'`.
-   - Run `bun run agent:run --label cocoapods -- bundle update cocoapods` and commit
-     `Gemfile` + `Gemfile.lock`.
+   - Run `bundle update --conservative cocoapods` through
+     `bun run agent:run --label cocoapods --`, and commit `Gemfile` +
+     `Gemfile.lock`.
    - If already at latest stable, note that explicitly in the PR summary.
 
 1. Align CI toolchain setup in `.github/workflows/main.yml`.
