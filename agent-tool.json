@@ -5,7 +5,11 @@
       { "name": "code-quality (20)", "workflow": "Github Actions" },
       { "name": "detox-android (20)", "workflow": "Github Actions" },
       { "name": "detox-macos (20, 3.3)", "workflow": "Github Actions" }
-    ]
+    ],
+    "checksTimeoutSeconds": 1800
+  },
+  "skills": {
+    "profiles": ["core", "code", "web", "mobile"]
   },
   "versions": { "lockfile": null },
   "pr": { "rejectClaudeBranding": true },

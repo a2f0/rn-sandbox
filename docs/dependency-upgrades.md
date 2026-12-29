@@ -8,12 +8,11 @@ Do not append run reports here or in the [README](../README.md).
 ## Workflow
 
 Start with the managed
-[update-dependencies skill](../.agents/skills/update-dependencies/SKILL.md), then
+[update-dependencies skill](../.agents/skills/update-dependencies/SKILL.md), and
 use the repository-owned
-[update-everything skill](../.agents/skills/update-everything/SKILL.md) for React
-Native gates and
-[rn-upgrade-executor](../.agents/skills/rn-upgrade-executor/SKILL.md) when changing
-React Native. [AGENTS.md](../AGENTS.md) defines setup, validation, and PR policy.
+[rn-upgrade-executor](../.agents/skills/rn-upgrade-executor/SKILL.md) when
+changing React Native. [AGENTS.md](../AGENTS.md) defines setup, validation, and
+PR policy.
 
 Select supported dependency groups: React and its renderers, Babel and Metro,
 Ruby and CocoaPods, and the Android toolchain. Registry peer ranges alone do not
