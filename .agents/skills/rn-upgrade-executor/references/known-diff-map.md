@@ -10,6 +10,8 @@ clean:
 - `.nvmrc`
 - `.ruby-version`
 - `.java-version`
+- `.mise.toml`
+- `mise.lock` (regenerate with `mise lock` after toolchain changes)
 - `.github/workflows/main.yml`
   - Node, Ruby, Java setup versions
 - `android/build.gradle`

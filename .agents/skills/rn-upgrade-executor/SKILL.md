@@ -1,10 +1,10 @@
 ---
 name: rn-upgrade-executor
 description: >
-  Execute a React Native major/minor upgrade in rn-sandbox with deterministic
-  steps, repo-specific native diff checkpoints, validation gates, and failure
-  playbooks. Use when upgrading react-native/react or RN CLI packages and you
-  need more than a generic dependency update flow.
+  Execute a React Native major/minor/patch upgrade in rn-sandbox with
+  deterministic steps, repo-specific native diff checkpoints, validation gates,
+  and failure playbooks. Use when upgrading react-native/react or RN CLI
+  packages and you need more than a generic dependency update flow.
 ---
 
 # RN Upgrade Executor
@@ -91,6 +91,9 @@ docs. Follow `AGENTS.md` for output capture and disk space.
    - `.nvmrc`
    - `.ruby-version`
    - `.java-version`
+   - `.mise.toml` and `mise.lock` (regenerate with `mise lock` after toolchain
+     changes, removing `[tools.emsdk."platforms.*"]` per
+     `docs/dependency-upgrades.md`)
    - `package.json` `engines.node`
    - `Gemfile` / `Gemfile.lock` CocoaPods version
 
