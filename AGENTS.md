@@ -45,8 +45,9 @@ tests/builds).
   `bun run agent-tool bun x playwright --log -- install chromium`.
 - `specs/` TurboModule changes update Kotlin, Objective-C++, C++, and
   TypeScript in lockstep.
-- TS state machines in `src/` (`status`, e.g. `src/auth/signInAction.ts`) and
-  `web/` (`RoundTripScreen`'s `state`) use closed unions; native holds none.
+- TS state machines in `src/` (`status` in `src/auth/signInAction.ts`, `state`
+  in `src/RoundTripScreen.tsx`) use closed unions, pure transitions, and
+  request-tagged async work; native holds none.
 
 Native code, native dependency, RN version, or `specs/` changes also require a
 release Detox build per affected platform:

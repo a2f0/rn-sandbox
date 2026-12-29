@@ -120,10 +120,10 @@ The configured local iOS target is `ios.release`; Android has `android`
 (debug) and `android.release`. Build and test with the same configuration:
 
 ```bash
-bunx detox build --configuration ios.release
-bunx detox test --configuration ios.release
-bunx detox build --configuration android.release
-bunx detox test --configuration android.release
+bun run agent-tool bun x detox -- build --configuration ios.release
+bun run agent-tool bun x detox -- test --configuration ios.release
+bun run agent-tool bun x detox -- build --configuration android.release
+bun run agent-tool bun x detox -- test --configuration android.release
 ```
 
 For headless local runs, use `scripts/testing/detox-ios-headless.sh` or

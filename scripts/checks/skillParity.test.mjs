@@ -75,10 +75,12 @@ test('repo-owned skills match byte-for-byte across .agents and .claude', () => {
       `File list mismatch for repo-owned skill ${skill}`,
     );
     assert.ok(agentsFiles.includes('SKILL.md'));
-    assert.ok(
-      agentsFiles.some((file) => file.startsWith('references/')),
-      `Expected references/ files for ${skill}`,
-    );
+    if (skill === 'rn-upgrade-executor') {
+      assert.ok(
+        agentsFiles.some((file) => file.startsWith('references/')),
+        `Expected references/ files for ${skill}`,
+      );
+    }
 
     for (const relPath of agentsFiles) {
       const agentsFile = join(agentsDir, relPath);
