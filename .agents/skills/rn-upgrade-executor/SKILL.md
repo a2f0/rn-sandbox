@@ -1,10 +1,10 @@
 ---
 name: rn-upgrade-executor
 description: >
-  Execute a React Native major/minor upgrade in rn-sandbox with deterministic
-  steps, repo-specific native diff checkpoints, validation gates, and failure
-  playbooks. Use when upgrading react-native/react or RN CLI packages and you
-  need more than a generic dependency update flow.
+  Execute a React Native major/minor/patch upgrade in rn-sandbox with
+  deterministic steps, repo-specific native diff checkpoints, validation gates,
+  and failure playbooks. Use when upgrading react-native/react or RN CLI
+  packages and you need more than a generic dependency update flow.
 ---
 
 # RN Upgrade Executor
@@ -14,12 +14,8 @@ Run React Native upgrades using strict phases and hard pass/fail gates.
 Read [Dependency upgrades](../../../docs/dependency-upgrades.md) for active
 constraints. Keep reusable workflow and current constraints there; put this
 run's version inventory, audit, validation, and preview evidence in its PR.
-Update obsolete guidance instead of appending upgrade journals to README or docs.
-
-Use the pinned `agent:run` harness for noisy finite setup, validation, and build
-commands below. Inspect required warnings, timings, and artifacts through bounded
-`bun run agent:logs <log-path>` reads or targeted searches. Run
-interactive tools directly, and keep review verdicts and decision output visible.
+Update obsolete guidance instead of appending upgrade journals to README or
+docs. Follow `AGENTS.md` for output capture and disk space.
 
 ## Phase 0: Baseline Snapshot
 
@@ -56,15 +52,17 @@ interactive tools directly, and keep review verdicts and decision output visible
 
 ## Phase 2: Upgrade Execution
 
-1. Pin JavaScript dependency versions first (no ranges in `package.json`):
+1. Update JavaScript dependency pins through the owning manager (exact versions,
+   no `^` / `~`), aligned with `../update-dependencies/SKILL.md`:
 
-   - Set exact versions for RN/react/CLI and related packages (no `^` / `~`).
-   - Commit only `package.json` pin changes.
-
-1. Regenerate and commit lockfile from pinned versions:
-
-   - Run `bun run agent:run --label lockfile -- bun install --lockfile-only`.
-   - Commit `bun.lock` in a separate commit tied to the pin commit.
+   - Update existing RN, `react`, CLI, and related packages with
+     `bun run agent-tool bun update <name@version>...` (updates `package.json`
+     and refreshes `bun.lock` together on the pinned Bun).
+   - Use `bun run agent-tool bun add <name@version>` for new packages and
+     `bun run agent-tool bun remove <name>` for removed ones; do not hand-edit
+     `package.json` and run `--lockfile-only`.
+   - Commit the `package.json` and `bun.lock` updates together before applying
+     native template diffs.
 
 1. Generate and review React Native Upgrade Helper diffs (required):
 
@@ -93,6 +91,9 @@ interactive tools directly, and keep review verdicts and decision output visible
    - `.nvmrc`
    - `.ruby-version`
    - `.java-version`
+   - `.mise.toml` and `mise.lock` (regenerate with `mise lock` after toolchain
+     changes, removing `[tools.emsdk."platforms.*"]` per
+     `docs/dependency-upgrades.md`)
    - `package.json` `engines.node`
    - `Gemfile` / `Gemfile.lock` CocoaPods version
 
@@ -115,6 +116,19 @@ interactive tools directly, and keep review verdicts and decision output visible
    - Keep CocoaPods cache key checksum-based and deterministic.
    - Do not use broad fallback restore keys for `ios/Pods`.
 
+1. Reinstall platform dependencies and refresh RN prebuilt podspecs before
+   running Phase 3 gates (see `docs/dependency-upgrades.md`):
+
+   ```bash
+   bun run agent:run --label install -- bun install --frozen-lockfile
+   bun run agent:run --label bundle -- bundle install
+   bun run agent:run --label pods-update -- sh -c "cd ios && \
+     bundle exec pod update React-Core-prebuilt ReactNativeDependencies \
+     hermes-engine --no-repo-update"
+   bun run agent:run --label pods-check -- sh -c \
+     'cd ios && bundle exec pod install --deployment'
+   ```
+
 ## Phase 3: Validation Matrix (Hard Gates)
 
 Run in this order and stop on first failure:
@@ -124,17 +138,23 @@ bun run agent:run --label lint -- bun run lint
 bun run agent:run --label shell -- bun run lint:shell
 bun run agent:run --label types -- bun run typecheck
 bun run agent:run --label tests -- bun run test
-bun run agent:run --label ios-build -- bunx detox build --configuration ios.release
-bun run agent:run --label android-build -- bunx detox build --configuration android.release
+bun run agent:run --label ios-build -- \
+  bun run agent-tool bun x detox -- build --configuration ios.release
+bun run agent:run --label android-build -- \
+  bun run agent-tool bun x detox -- build --configuration android.release
 ```
 
-For local Android emulator ABI mismatches, use:
+Run the headless native suites for each affected platform:
 
 ```bash
-bun run agent:run --label android-detox -- ./scripts/testing/detox-android-headless.sh
+bun run agent:run --label ios-detox -- \
+  ./scripts/testing/detox-ios-headless.sh --loglevel info
+bun run agent:run --label android-detox -- \
+  ./scripts/testing/detox-android-headless.sh --loglevel info
 ```
 
-The helper script auto-selects ABI and config for arm64 local emulators.
+The Android helper auto-selects ABI and config for arm64 local emulators;
+start Metro (`bun run start`) when it runs the arm64 debug config.
 
 ## Phase 4: Failure Playbook
 

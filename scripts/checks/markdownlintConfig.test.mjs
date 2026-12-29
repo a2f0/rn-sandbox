@@ -9,9 +9,11 @@ import {
 } from 'node:fs';
 import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
-import { dirname, join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import test from 'node:test';
+import { fileURLToPath } from 'node:url';
 
+const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const require = createRequire(import.meta.url);
 const cli = require.resolve('markdownlint-cli');
 const markdownlint = createRequire(cli);
@@ -206,4 +208,32 @@ test('the CLI handles many flat TOML keys through the fixed parser', (t) => {
     `${keys.join('\n')}\ndefault = false\nMD018 = true\n`,
   );
   assert.equal(lint(directory).status, 0);
+});
+
+test('lint:md:files ignores exactly the managed skill directories', () => {
+  const pkg = JSON.parse(readFileSync(join(repoRoot, 'package.json'), 'utf8'));
+  const manifest = JSON.parse(
+    readFileSync(join(repoRoot, '.agent-tool-skills.json'), 'utf8'),
+  );
+  const expected = [
+    ...new Set(
+      Object.keys(manifest.files).map((file) => {
+        const match = file.match(/^(\.(?:agents|claude)\/skills\/[^/]+)\//);
+        assert.ok(match, `Unexpected managed skill path: ${file}`);
+        return match[1];
+      }),
+    ),
+  ].sort();
+
+  const ignored = [
+    ...pkg.scripts['lint:md:files'].matchAll(
+      /--ignore\s+(\.(?:agents|claude)\/skills\/[^\s]+)/g,
+    ),
+  ]
+    .map((match) => match[1])
+    .sort();
+
+  assert.deepEqual(ignored, expected);
+  assert.ok(!ignored.includes('.agents/skills/rn-upgrade-executor'));
+  assert.ok(!ignored.includes('.claude/skills/rn-upgrade-executor'));
 });

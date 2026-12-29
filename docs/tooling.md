@@ -38,7 +38,7 @@ lifecycle-script trust and lockfile maintenance.
 | --- | --- | --- |
 | `scripts/auth/` | Firebase/Identity Platform provisioning and its tests | `bun run auth:provision` |
 | `scripts/build/` | WebAssembly compilation and native image build adapter | `bun run build:wasm`; Xcode and Gradle image tasks |
-| `scripts/checks/` | Repository-specific tool regressions and policy checks | `bun run lint:md`; Jest tooling checks |
+| `scripts/checks/` | Repository-specific tool regressions and policy checks | `bun run lint:md`; `bun run test` (Jest and skill parity checks) |
 | `scripts/dev/` | Generate the ignored Gradle wrapper jar | Package preparation, Android and fastlane builds |
 | `scripts/git/hooks/` | The generated push-gate hook, copied by agent-tool | `bun run hooks:install`; `bun run hooks:check` |
 | `scripts/testing/` | Headless Detox platform runners | `scripts/testing/detox-{ios,android}-headless.sh` |
