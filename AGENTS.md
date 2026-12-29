@@ -8,9 +8,11 @@ edits; never force-push, add attribution footers, or open issues unrequested.
 Run shared commands via `bun run agent-tool <args>` (Bun on `PATH`), or
 `node_modules/.bin/agent-tool` directly for a literal empty argument. Never
 edit managed skills or generated permissions: after bumping `@a2f0/agent-tool`
-or `permissions.executables`, run `bun run agents:sync` and commit manifests,
-skills, permissions, and lockfile together. Repo-owned `rn-upgrade-executor`
-lives in `.agents/skills/rn-upgrade-executor/`, linked from
+or changing `skills.profiles` / `permissions.executables`, run
+`bun run agents:sync`, keep `lint:md:files` ignores synced with
+`.agent-tool-skills.json`, and commit manifests, skills, permissions, and
+lockfile together. Repo-owned `rn-upgrade-executor` lives in
+`.agents/skills/rn-upgrade-executor/`, linked from
 `.claude/skills/rn-upgrade-executor/` (verified by `skillParity.test.mjs`).
 
 Never commit binary files (generate icons, favicons, and the Gradle wrapper

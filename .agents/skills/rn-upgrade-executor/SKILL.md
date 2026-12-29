@@ -116,6 +116,19 @@ docs. Follow `AGENTS.md` for output capture and disk space.
    - Keep CocoaPods cache key checksum-based and deterministic.
    - Do not use broad fallback restore keys for `ios/Pods`.
 
+1. Reinstall platform dependencies and refresh RN prebuilt podspecs before
+   running Phase 3 gates (see `docs/dependency-upgrades.md`):
+
+   ```bash
+   bun run agent:run --label install -- bun install --frozen-lockfile
+   bun run agent:run --label bundle -- bundle install
+   bun run agent:run --label pods-update -- sh -c "cd ios && \
+     bundle exec pod update React-Core-prebuilt ReactNativeDependencies \
+     hermes-engine --no-repo-update"
+   bun run agent:run --label pods-check -- sh -c \
+     'cd ios && bundle exec pod install --deployment'
+   ```
+
 ## Phase 3: Validation Matrix (Hard Gates)
 
 Run in this order and stop on first failure:
@@ -140,7 +153,8 @@ bun run agent:run --label android-detox -- \
   ./scripts/testing/detox-android-headless.sh --loglevel info
 ```
 
-The Android helper auto-selects ABI and config for arm64 local emulators.
+The Android helper auto-selects ABI and config for arm64 local emulators;
+start Metro (`bun run start`) when it runs the arm64 debug config.
 
 ## Phase 4: Failure Playbook
 

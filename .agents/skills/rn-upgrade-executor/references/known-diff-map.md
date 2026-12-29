@@ -1,7 +1,7 @@
 # Known Diff Map (rn-sandbox)
 
-Check these files every RN major/minor upgrade even if auto-merge appears
-clean:
+Check these files every RN upgrade (major, minor, or patch) even if auto-merge
+appears clean:
 
 - `package.json`
   - `react-native`, `react`, CLI package versions
